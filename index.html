@@ -22,275 +22,285 @@
 
   <!-- HEADER -->
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="index.html" class="site-logo">
-      <img src="resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a class="nav-active" href="index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a class="nav-active" href="index.html">Home</a></li>
+        <li><a href="pages/nav/games.html">Games</a></li>
+        <li><a href="pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-  <!-- HERO -->
-  <section class="section">
-    <div class="container hero">
+  <!-- HERO: scripts/map.js draws the terrain, route and rat -->
+  <section class="map-hero">
+    <canvas class="map-terrain" aria-hidden="true"></canvas>
 
-      <div>
-        <h1>Rat Haven Studios</h1>
-        <p>
-          A small group of friends building games in Godot.
-        </p>
-        <br />
-        <p>
-          Currently expanding <a href="pages/games/forgotten-paths-jam.html">Forgotten Paths</a> into a full release.
-          Explore our games, devlogs, and workshop below.
-        </p>
-        <br />
-        <div class="btn-grid grid-gap-small">
-          <a href="#games" class="btn btn-bg">Games</a>
-          <a href="#about" class="btn btn-bg">About</a>
-          <a href="#devlogs" class="btn btn-bg">Devlogs</a>
-          <a href="#workshop" class="btn btn-bg">Workshop</a>
-        </div>
+    <div class="hero-copy">
+      <h1>Rat Haven Studios</h1>
+      <p>
+        A small group of friends building games in Godot.
+      </p>
+      <p>
+        Currently expanding <a href="pages/games/forgotten-paths-jam.html">Forgotten Paths</a> into a full release.
+        Explore our games, devlogs, and workshop below.
+      </p>
+      <div class="btn-grid">
+        <a href="#games" class="btn">Games</a>
+        <a href="#about" class="btn btn-bg">About</a>
+        <a href="#devlogs" class="btn btn-bg">Devlogs</a>
+        <a href="#workshop" class="btn btn-bg">Workshop</a>
       </div>
+    </div>
 
-      <div class="logo-wrapper">
-        <img class="logo" src="resources/logo.png" alt="Rat Haven Studios logo" />
-      </div>
+    <div class="island">
+      <svg class="route" aria-hidden="true"><path /></svg>
+      <img class="logo" src="resources/logo.png" alt="Rat Haven Studios logo" />
+      <img class="rat" src="resources/kob-images/Rat.gif" alt="" />
+      <nav aria-label="Games on the map">
+<!-- landmarks-start -->
 
+          <a class="landmark" href="pages/games/solar-charged.html" style="left: 9%; top: 70%"><span>Solar Charged</span></a>
+          <a class="landmark" href="pages/games/forgotten-paths-jam.html" style="left: 5%; top: 36%"><span>Forgotten Paths (Jam)</span></a>
+          <a class="landmark" href="pages/games/massaquerade.html" style="left: 32%; top: 14%"><span>Massaquerade</span></a>
+          <a class="landmark" href="pages/games/delta-t.html" style="left: 68%; top: 13%"><span>Delta T</span></a>
+          <a class="landmark" href="pages/games/what-a-steel.html" style="left: 92%; top: 34%"><span>What a STEEL!</span></a>
+
+<!-- landmarks-end -->
+      </nav>
     </div>
   </section>
 
   <!-- GAMES -->
   <section class="section" id="games">
     <div class="container">
-      <h2>Featured Games</h2>
+      <div class="section-head">
+        <h2>Featured Games</h2>
+        <a href="pages/nav/games.html" class="btn btn-bg">View All Games</a>
+      </div>
 
-      <div class="grid grid-3">
+      <div class="game-grid">
 
         <!-- games-start -->
 
-        <div class="card">
-          <a class="card-img" href="pages/games/forgotten-paths-jam.html">
-            <img src="resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths" />
+        <article class="card game-card">
+          <a class="card-img" href="pages/games/forgotten-paths-jam.html" tabindex="-1" aria-hidden="true">
+            <img src="resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths" loading="lazy" />
           </a>
-          <h3><a href="pages/games/forgotten-paths-jam.html">Forgotten Paths (Jam)</a></h3>
-          <span class="card-subtitle">Game Jam • Puzzle • Aug 5, 2025</span>
-          <p>Looping movement puzzle game. Entry for the <a href="https://itch.io/jam/gmtk-2025" target="_blank">GMTK Game Jam 2025</a>.</p>
-          <div class="btn-grid">
-            <a href="pages/games/forgotten-paths-jam.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/forgotten-paths" class="btn icon-btn itch-btn" target="_blank"><img
-                src="resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="pages/games/forgotten-paths-jam.html">Forgotten Paths (Jam)</a></h3>
+            <p>Looping movement puzzle game. Entry for the <a href="https://itch.io/jam/gmtk-2025" target="_blank">GMTK Game Jam 2025</a>.</p>
+            <span class="card-kind">Game Jam • Puzzle • Aug 5, 2025</span>
+            <div class="btn-grid">
+              <a href="pages/games/forgotten-paths-jam.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/forgotten-paths" class="btn itch-btn" target="_blank"><img
+                  src="resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card">
-          <a class="card-img" href="pages/games/massaquerade.html">
-            <img src="resources/games/massaquerade/cover.png" alt="Massaquerade" />
+        <article class="card game-card">
+          <a class="card-img" href="pages/games/massaquerade.html" tabindex="-1" aria-hidden="true">
+            <img src="resources/games/massaquerade/cover.png" alt="Massaquerade" loading="lazy" />
           </a>
-          <h3><a href="pages/games/massaquerade.html">Massaquerade</a></h3>
-          <span class="card-subtitle">Game Jam • Mystery • Dec 29, 2025</span>
-          <p>Murder mystery but you're the murderer. Entry for <a href="https://itch.io/jam/wmj2025" target="_blank">Winter Melon Jam 2025</a>.</p>
-          <div class="btn-grid">
-            <a href="pages/games/massaquerade.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/massaquerade" class="btn icon-btn itch-btn" target="_blank"><img
-                src="resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="pages/games/massaquerade.html">Massaquerade</a></h3>
+            <p>Murder mystery but you're the murderer. Entry for <a href="https://itch.io/jam/wmj2025" target="_blank">Winter Melon Jam 2025</a>.</p>
+            <span class="card-kind">Game Jam • Mystery • Dec 29, 2025</span>
+            <div class="btn-grid">
+              <a href="pages/games/massaquerade.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/massaquerade" class="btn itch-btn" target="_blank"><img
+                  src="resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card">
-          <a class="card-img" href="pages/games/delta-t.html">
-            <img src="resources/games/delta-t/cover.png" alt="Delta T" />
+        <article class="card game-card">
+          <a class="card-img" href="pages/games/delta-t.html" tabindex="-1" aria-hidden="true">
+            <img src="resources/games/delta-t/cover.png" alt="Delta T" loading="lazy" />
           </a>
-          <h3><a href="pages/games/delta-t.html">Delta T</a></h3>
-          <span class="card-subtitle">Game Jam • Story Puzzle • July 26, 2026</span>
-          <p>Aliens are invading the world and you have 2 minutes to stop them. Entry for <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a>.</p>
-          <div class="btn-grid">
-            <a href="pages/games/delta-t.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/delta-t" class="btn icon-btn itch-btn" target="_blank"><img
-                src="resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="pages/games/delta-t.html">Delta T</a></h3>
+            <p>Aliens are invading the world and you have 2 minutes to stop them. Entry for <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a>.</p>
+            <span class="card-kind">Game Jam • Story Puzzle • July 26, 2026</span>
+            <div class="btn-grid">
+              <a href="pages/games/delta-t.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/delta-t" class="btn itch-btn" target="_blank"><img
+                  src="resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
 <!-- games-end -->
 
       </div>
-      <br>
-      <a href="pages/nav/games.html" class="btn btn-bg">View All Games</a>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2>About</h2>
-      <p>
-        Rat Haven Studios is a small indie game studio formed by a group of friends in 2025.
-        We create games for fun in our free time and make things we think would be fun to play.
-        We also like to share our development process and post devlogs about our projects.
-        While we have a core team, we often collaborate with friends across different projects.
-        We hope you enjoy our games.
-      </p>
-      <br>
-      <div class="grid grid-2">
-        <div class="card">
-          <div class="card-avatar-header">
-            <a href="pages/developers/hunter.html"><img src="resources/developer-icons/hunter_rat.png" alt="Hunter Icon"
-                class="card-avatar"></a>
-            <div class="card-avatar-text">
-              <h3><a href="pages/developers/hunter.html">hutner</a></h3>
-              <span class="card-subtitle">Lead Dev • Music</span>
-            </div>
-          </div>
-          <ul>
-            <li><a href="https://hutnerr.itch.io/" target="_blank">itch.io</a></li>
-            <li><a href="https://github.com/hutnerr" target="_blank">GitHub</a></li>
-            <li><a href="https://www.hunter-baker.com" target="_blank">Website</a></li>
-          </ul>
-          <a href="pages/developers/hunter.html" class="btn">View Profile</a>
-        </div>
-        <div class="card">
-          <div class="card-avatar-header">
-            <a href="pages/developers/koborooski.html"><img src="resources/developer-icons/kob.webp" alt="Kob Icon"
-                class="card-avatar"></a>
-            <div class="card-avatar-text">
-              <h3><a href="pages/developers/koborooski.html">Kob</a></h3>
-              <span class="card-subtitle">Dev • Art • Animations Specialist</span>
-            </div>
-          </div>
-          <ul>
-            <li><a href="https://koborooski.itch.io/" target="_blank">itch.io</a></li>
-            <li><a href="https://github.com/Koborooski" target="_blank">GitHub</a></li>
-          </ul>
-          <a href="pages/developers/koborooski.html" class="btn">View Profile</a>
-        </div>
-        <!-- <div class="card">
-        <div class="card-avatar-header">
-          <a href="pages/developers/lopez.html"><img src="resources/developer-icons/lopez.webp" alt="lop3ze Icon" class="card-avatar"></a>
-          <div class="card-avatar-text">
-            <h3><a href="pages/developers/lopez.html">lop3ze</a></h3>
-            <span class="card-subtitle">Primary Artist</span>
-          </div>
-        </div>
-        <ul>
-          <li><a href="https://itch.io/profile/sketchophrenic" target="_blank">itch.io</a></li>
-          <li><a href="https://lospec.com/coolboi" target="_blank">Lospec</a></li>
-        </ul>
-        <a href="pages/developers/lopez.html" class="btn">View Profile</a>
-      </div> -->
+  <section class="band" id="about">
+    <div class="container about">
+      <div>
+        <h2>About</h2>
+        <p>
+          Rat Haven Studios is a small indie game studio formed by a group of friends in 2025.
+          We create games for fun in our free time and make things we think would be fun to play.
+          We also like to share our development process and post devlogs about our projects.
+          While we have a core team, we often collaborate with friends across different projects.
+          We hope you enjoy our games.
+        </p>
       </div>
-      <br>
-      <a href="pages/nav/developers.html" class="btn btn-bg">Meet the Devs</a>
+      <div class="crew">
+          <div class="crew-member">
+            <div class="crew-head">
+              <a href="pages/developers/hunter.html" tabindex="-1" aria-hidden="true"><img src="resources/developer-icons/hunter_rat.png" alt="" class="crew-avatar"></a>
+              <div class="crew-name">
+                <h3><a href="pages/developers/hunter.html">hutner</a></h3>
+                <span class="card-kind">Lead Dev • Music</span>
+              </div>
+            </div>
+            <ul class="crew-links">
+              <li><a href="pages/developers/hunter.html">View Profile</a></li>
+              <li><a href="https://hutnerr.itch.io/" target="_blank">itch.io</a></li>
+              <li><a href="https://github.com/hutnerr" target="_blank">GitHub</a></li>
+              <li><a href="https://www.hunter-baker.com" target="_blank">Website</a></li>
+            </ul>
+          </div>
+          <div class="crew-member">
+            <div class="crew-head">
+              <a href="pages/developers/koborooski.html" tabindex="-1" aria-hidden="true"><img src="resources/developer-icons/kob.webp" alt="" class="crew-avatar"></a>
+              <div class="crew-name">
+                <h3><a href="pages/developers/koborooski.html">Kob</a></h3>
+                <span class="card-kind">Dev • Art • Animations Specialist</span>
+              </div>
+            </div>
+            <ul class="crew-links">
+              <li><a href="pages/developers/koborooski.html">View Profile</a></li>
+              <li><a href="https://koborooski.itch.io/" target="_blank">itch.io</a></li>
+              <li><a href="https://github.com/Koborooski" target="_blank">GitHub</a></li>
+            </ul>
+          </div>
+        <a href="pages/nav/developers.html" class="btn">Meet the Devs</a>
+      </div>
     </div>
   </section>
 
-  <!-- BLOG -->
+  <!-- DEVLOGS -->
   <section class="section" id="devlogs">
     <div class="container">
-      <h2>Latest Devlogs</h2>
+      <div class="section-head">
+        <h2>Latest Devlogs</h2>
+        <a href="pages/nav/devlogs.html" class="btn btn-bg">View All Devlogs</a>
+      </div>
 
-      <div class="grid grid-3">
+      <div class="trail">
 
         <!-- devlogs-start -->
 
-        <div class="card" data-tags="game-jam">
-          <h3><a href="pages/devlogs/2026-08-30_what-a-steel.html">Brackeys 2026.2 - What a STEEL!</a></h3>
-          <span class="card-subtitle">Game Jam • Aug 30, 2026</span>
-          <p>Our experience at the <a href="https://itch.io/jam/brackeys-16" target="_blank">Brackeys Game Jam 2026.2</a> and making <a href="pages/games/what-a-steel.html" target="_blank">What a STEEL!</a>.</p>
-          <a href="pages/devlogs/2026-08-30_what-a-steel.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="game-jam">
+          <time class="card-date" datetime="2026-08-30">Aug 30, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/devlogs/2026-08-30_what-a-steel.html">Brackeys 2026.2 - What a STEEL!</a></h3>
+            <p>Our experience at the <a href="https://itch.io/jam/brackeys-16" target="_blank">Brackeys Game Jam 2026.2</a> and making <a href="pages/games/what-a-steel.html" target="_blank">What a STEEL!</a>.</p>
+            <span class="card-kind">Game Jam</span>
+          </div>
+        </article>
 
-        <div class="card" data-tags="game-jam">
-          <h3><a href="pages/devlogs/2026-07-26_delta-t-jam.html">GMTK 2026 - Delta T</a></h3>
-          <span class="card-subtitle">Game Jam • July 26, 2026</span>
-          <p>Our experience at the <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a> and making <a href="pages/games/delta-t.html" target="_blank">Delta T</a>.</p>
-          <a href="pages/devlogs/2026-07-26_delta-t-jam.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="game-jam">
+          <time class="card-date" datetime="2026-07-26">July 26, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/devlogs/2026-07-26_delta-t-jam.html">GMTK 2026 - Delta T</a></h3>
+            <p>Our experience at the <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a> and making <a href="pages/games/delta-t.html" target="_blank">Delta T</a>.</p>
+            <span class="card-kind">Game Jam</span>
+          </div>
+        </article>
 
-        <div class="card" data-tags="forgotten-paths devlog">
-          <h3><a href="pages/devlogs/2026-05-26_fp_progress.html">Forgotten Paths Progress</a></h3>
-          <span class="card-subtitle">Forgotten Paths • Devlog • May 26, 2026</span>
-          <p>Updates on the progress of the Forgotten Paths conversion.</p>
-          <a href="pages/devlogs/2026-05-26_fp_progress.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="forgotten-paths devlog">
+          <time class="card-date" datetime="2026-05-26">May 26, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/devlogs/2026-05-26_fp_progress.html">Forgotten Paths Progress</a></h3>
+            <p>Updates on the progress of the Forgotten Paths conversion.</p>
+            <span class="card-kind">Forgotten Paths • Devlog</span>
+          </div>
+        </article>
 
 <!-- devlogs-end -->
 
-
       </div>
-      <br>
-      <a href="pages/nav/devlogs.html" class="btn btn-bg">View All Devlogs</a>
     </div>
   </section>
 
   <!-- WORKSHOP -->
   <section class="section" id="workshop">
     <div class="container">
-      <h2>Workshop</h2>
-      <!-- <p>Opinionated tutorials, resources, and writeups for fellow game devs.</p> -->
-      <div class="grid grid-3">
+      <div class="section-head">
+        <h2>Workshop</h2>
+        <a href="pages/nav/workshop.html" class="btn btn-bg">Browse Workshop</a>
+      </div>
+      <div class="entry-list">
 
         <!-- workshop-start -->
 
-        <div class="card" data-tags="resource art music design code">
-          <h3><a href="pages/workshop/2026-09-10_community-resources.html">Community Resource Hub</a></h3>
-          <span class="card-subtitle">Resource • Sept 10, 2026</span>
-          <p>A collection of tools, links, and resources that we find useful. Updated occasionally...</p>
-          <a href="pages/workshop/2026-09-10_community-resources.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="resource art music design code">
+          <time class="card-date" datetime="2026-09-10">Sept 10, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/workshop/2026-09-10_community-resources.html">Community Resource Hub</a></h3>
+            <p>A collection of tools, links, and resources that we find useful. Updated occasionally...</p>
+            <span class="card-kind">Resource</span>
+          </div>
+        </article>
 
-        <div class="card" data-tags="writeup code">
-          <h3><a href="pages/workshop/2026-08-01_game-scene-structures.html">Game Scene Structures</a></h3>
-          <span class="card-subtitle">Writeup • Code • August 1, 2026</span>
-          <p>Comparing a few ways to structure scenes in Godot, and when to reach for each one.</p>
-          <a href="pages/workshop/2026-08-01_game-scene-structures.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="writeup code">
+          <time class="card-date" datetime="2026-08-01">August 1, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/workshop/2026-08-01_game-scene-structures.html">Game Scene Structures</a></h3>
+            <p>Comparing a few ways to structure scenes in Godot, and when to reach for each one.</p>
+            <span class="card-kind">Writeup • Code</span>
+          </div>
+        </article>
 
-        <div class="card" data-tags="writeup code">
-          <h3><a href="pages/workshop/2026-04-17_godot-state-machines.html">Godot State Machines</a></h3>
-          <span class="card-subtitle">Writeup • Code • April 17, 2026</span>
-          <p>Notes, thoughts, and opinions about State Machines in Godot.</p>
-          <a href="pages/workshop/2026-04-17_godot-state-machines.html" class="btn">Read</a>
-        </div>
+        <article class="card post-card" data-tags="writeup code">
+          <time class="card-date" datetime="2026-04-17">April 17, 2026</time>
+          <div class="card-body">
+            <h3><a href="pages/workshop/2026-04-17_godot-state-machines.html">Godot State Machines</a></h3>
+            <p>Notes, thoughts, and opinions about State Machines in Godot.</p>
+            <span class="card-kind">Writeup • Code</span>
+          </div>
+        </article>
 
 <!-- workshop-end -->
 
       </div>
-      <br>
-      <a href="pages/nav/workshop.html" class="btn btn-bg">Browse Workshop</a>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
+
+  <script src="scripts/map.js"></script>
+  <script src="scripts/trail.js"></script>
 
 </body>
 

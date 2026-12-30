@@ -1,4 +1,4 @@
-document.querySelectorAll('.filter-btn').forEach(btn => {
+document.querySelectorAll('.filter-group .filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     btn.closest('.filter-group').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -12,11 +12,21 @@ function applyFilters() {
     return active ? active.dataset.filter : 'all';
   });
 
+  document.querySelectorAll('.filter-group .filter-btn').forEach(b => {
+    b.setAttribute('aria-pressed', b.classList.contains('active'));
+  });
+
+  let shown = 0;
   document.querySelectorAll('.card[data-tags]').forEach(card => {
     const tags = card.dataset.tags.split(' ');
     const visible = activeFilters.every(f => f === 'all' || tags.includes(f));
     card.style.display = visible ? '' : 'none';
+    if (visible) shown++;
   });
+
+  const empty = document.querySelector('.filter-empty');
+  if (empty) empty.hidden = shown > 0;
+  document.dispatchEvent(new Event('filterchange'));
 }
 
 // Pre-activate filters from URL query params (?game=forgotten-paths&type=devlog)

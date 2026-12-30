@@ -21,32 +21,29 @@
 <body>
 
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
   <!-- HERO -->
-  <section class="section">
+  <section class="page-hero game-hero">
     <div class="container hero">
+      <h1>Forgotten Paths</h1>
       <div>
-        <h1>Forgotten Paths</h1>
-        <span class="card-subtitle">Game Jam • Puzzle • Aug 5, 2025</span>
-        <br>
+        <span class="page-meta">Game Jam • Puzzle • Aug 5, 2025</span>
         <p>
           Define a sequence of movement commands and watch them loop.
           Figure out the right sequence to kill every enemy, or get stuck forever.
@@ -56,15 +53,14 @@
             2025</a>.
         </p>
         <p>Currently being expanded into a <a href="../devlogs/2026-03-25_fp-announcement.html">full release</a>.</p>
-        <br>
-        <div class="btn-grid grid-gap-small">
+        <div class="btn-grid">
           <a href="https://hutnerr.itch.io/forgotten-paths" class="btn icon-btn itch-btn" target="_blank"><img
               src="../../resources/icons/itch-icon.svg">itch</a>
           <a href="../nav/devlogs.html?game=forgotten-paths" class="btn btn-bg">Devlogs</a>
           <a href="../nav/games.html" class="btn btn-bg">Back to Games</a>
         </div>
       </div>
-      <div class="logo-wrapper">
+      <div class="hero-media">
         <img src="../../resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths gameplay" class="game-hero-img"
           data-lightbox />
       </div>
@@ -73,7 +69,7 @@
 
   <!-- PLAY -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Play</h2>
       <div class="game-embed">
         <div class="game-embed-placeholder" data-src="https://itch.io/embed-upload/14538857?color=181d1a"
@@ -87,7 +83,7 @@
 
   <!-- SCREENSHOTS -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Screenshots</h2>
       <div class="screenshot-gallery">
         <img src="../../resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths title screen" data-lightbox />
@@ -102,7 +98,7 @@
 
   <!-- HOW TO PLAY -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>How to Play</h2>
       <div class="how-to-play-grid">
         <div>
@@ -131,25 +127,25 @@
 
   <!-- RESULTS -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Jam Results</h2>
       <div class="how-to-play-grid">
         <div>
           <h3><a href="https://itch.io/jam/gmtk-2025" target="_blank">GMTK 2025</a></h3>
-          <ul>
-            <li>Theme - Loop</li>
-            <li>Duration - 96 Hours</li>
-            <li>Submissions - 9,653</li>
+          <ul class="kv">
+            <li><span>Theme</span> <span>Loop</span></li>
+            <li><span>Duration</span> <span>96 Hours</span></li>
+            <li><span>Submissions</span> <span>9,653</span></li>
           </ul>
         </div>
         <div>
           <h3><a href="https://itch.io/jam/gmtk-2025/rate/3778927" target="_blank">Rankings</a></h3>
-          <ul>
-            <li>Enjoyment - 583 (top 6%)</li>
-            <li>Creativity - 643</li>
-            <li>Artwork - 1,567</li>
-            <li>Audio - 1,768</li>
-            <li>Narrative - 1,993</li>
+          <ul class="kv">
+            <li><span>Enjoyment</span> <span>583 (top 6%)</span></li>
+            <li><span>Creativity</span> <span>643</span></li>
+            <li><span>Artwork</span> <span>1,567</span></li>
+            <li><span>Audio</span> <span>1,768</span></li>
+            <li><span>Narrative</span> <span>1,993</span></li>
           </ul>
         </div>
       </div>
@@ -158,21 +154,18 @@
 
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 

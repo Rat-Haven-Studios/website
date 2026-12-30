@@ -21,32 +21,31 @@
 <body>
 
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a class="nav-active" href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-  <section class="section">
+  <section class="post-page">
     <div class="container">
-      <h1>Godot State Machines</h1>
-      <span class="card-subtitle">by <a href="../../pages/developers/hunter.html">hutner</a></span>
-      <span class="card-subtitle">Writeup • Code</span>
-      <span class="card-subtitle">Posted 04/17/2026 • Updated 04/17/2026</span>
-      <!-- <br> -->
+      <div class="post-head">
+        <h1>Godot State Machines</h1>
+        <span class="page-meta">by <a href="../../pages/developers/hunter.html">hutner</a></span>
+        <span class="page-meta">Writeup • Code</span>
+        <span class="page-meta">Posted 04/17/2026 • Updated 04/17/2026</span>
+      </div>
 
       <div class="post-content">
 
@@ -399,28 +398,24 @@ func processPhysics(delta: float):
 
       </div>
 
-      <br>
       <a href="../nav/workshop.html" class="btn btn-bg">Back to Workshop</a>
     </div>
   </section>
 
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 

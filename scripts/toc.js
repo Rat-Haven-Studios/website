@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Leave room above the target so an anchor jump lands it inside the
   // IntersectionObserver's watched band below, not flush at the very top.
-  headings.forEach(function (heading) { heading.style.scrollMarginTop = '110px'; });
+  headings.forEach(function (heading) { heading.style.scrollMarginTop = '40px'; });
 
   var nav = document.createElement('nav');
   nav.className = 'toc-nav';
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var pageTitle = document.querySelector('h1');
   if (pageTitle) {
     if (!pageTitle.id) pageTitle.id = 'top';
-    pageTitle.style.scrollMarginTop = '110px';
+    pageTitle.style.scrollMarginTop = '40px';
     var topItem = document.createElement('li');
     var topLink = document.createElement('a');
     topLink.href = '#' + pageTitle.id;
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // single deterministic pick, unlike IntersectionObserver's band approach
   // which can flag several closely-spaced headings at once and flicker
   // between them.
-  var markerLine = 110;
+  var markerLine = 60;
   var ticking = false;
 
   function updateActiveHeading() {

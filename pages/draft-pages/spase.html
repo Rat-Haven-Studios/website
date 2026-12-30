@@ -18,44 +18,40 @@
 <body>
 
 <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a class="nav-active" href="../../index.html">Home</a></li>
+        <li><a href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="section">
+<section class="page-hero game-hero">
   <div class="container hero">
+    <h1>S.P.A.S.E.</h1>
     <div>
-      <h1>S.P.A.S.E.</h1>
-      <span class="card-subtitle">[Game Jam | Release] • [Genre] • [Month DD, YYYY]</span>
-      <br>
+      <span class="page-meta">[Game Jam | Release] • [Genre] • [Month DD, YYYY]</span>
       <p>
         [One to three sentences describing the game and, if applicable, what jam it was made for and under what theme.]
       </p>
-      <br>
-      <div class="btn-grid grid-gap-small">
+      <div class="btn-grid">
         <a href="[itch.io URL]" class="btn icon-btn itch-btn" target="_blank"><img src="../../resources/icons/itch-icon.svg">itch</a>
         <a href="../devlogs/[related-devlog].html" class="btn btn-bg">Devlog</a>
         <a href="[GitHub URL]" class="btn btn-bg" target="_blank">GitHub</a>
         <a href="../nav/games.html" class="btn btn-bg">Back to Games</a>
       </div>
     </div>
-    <div class="logo-wrapper">
+    <div class="hero-media">
       <img src="[hero image path]" alt="S.P.A.S.E. gameplay" class="game-hero-img" data-lightbox/>
     </div>
   </div>
@@ -63,7 +59,7 @@
 
 <!-- PLAY -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Play</h2>
     <div class="game-embed">
       <div class="game-embed-placeholder"
@@ -78,7 +74,7 @@
 
 <!-- SCREENSHOTS -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Screenshots</h2>
     <div class="screenshot-gallery">
       <img src="[screenshot 1]" alt="S.P.A.S.E." data-lightbox/>
@@ -90,14 +86,14 @@
 
 <!-- HOW TO PLAY -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>How to Play</h2>
     <div class="how-to-play-grid">
       <div>
         <h3>Controls</h3>
-        <ul>
-          <li>[Key/Button] - [action]</li>
-          <li>[Key/Button] - [action]</li>
+        <ul class="kv">
+          <li><span>[Key/Button]</span> <span>[action]</span></li>
+          <li><span>[Key/Button]</span> <span>[action]</span></li>
         </ul>
       </div>
       <div>
@@ -112,22 +108,22 @@
 
 <!-- RESULTS (delete this whole section if the game wasn't a jam entry) -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Jam Results</h2>
     <div class="how-to-play-grid">
       <div>
         <h3><a href="[jam URL]" target="_blank">[Jam Name]</a></h3>
-        <ul>
-          <li>Theme - [theme]</li>
-          <li>Duration - [duration]</li>
-          <li>Submissions - [count]</li>
+        <ul class="kv">
+          <li><span>Theme</span> <span>[theme]</span></li>
+          <li><span>Duration</span> <span>[duration]</span></li>
+          <li><span>Submissions</span> <span>[count]</span></li>
         </ul>
       </div>
       <div>
         <h3>Rankings</h3>
-        <ul>
-          <li>Overall - [rank]</li>
-          <li>[Category] - [rank]</li>
+        <ul class="kv">
+          <li><span>Overall</span> <span>[rank]</span></li>
+          <li><span>[Category]</span> <span>[rank]</span></li>
         </ul>
       </div>
     </div>
@@ -136,21 +132,18 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 

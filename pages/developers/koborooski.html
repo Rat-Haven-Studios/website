@@ -19,48 +19,43 @@
 <body>
 
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a class="nav-active" href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
   <!-- HERO -->
-  <section class="dev-quick-facts">
+  <section class="page-hero dev-hero">
     <div class="container hero">
+      <h1>Koborooski (Kob)</h1>
       <div>
-        <h1>Koborooski (Kob)</h1>
-        <span class="card-subtitle">Dev • Artist • Animations Specialist</span>
-        <br>
+        <span class="page-meta">Dev • Artist • Animations Specialist</span>
         <h2>Dev Quick Facts</h2>
         <p>
           Hey, I'm Kob, the witty, charming, and most handsome dev on the team (according to my girlfriend).
         </p>
-        <br>
         <p>I'm the lead animations expert for our team. My focus is creating something visually sparking and unique for
           our games. I'm a sucker for all things pixel art, and only recently began my art journey.</p>
-        <br>
-        <div class="btn-grid grid-gap-small">
+        <div class="btn-grid">
           <a href="https://koborooski.itch.io" class="btn icon-btn itch-btn" target="_blank"><img
               src="../../resources/icons/itch-icon.svg">itch</a>
           <a href="https://github.com/Koborooski" class="btn btn-bg" target="_blank">GitHub</a>
           <a href="../nav/developers.html" class="btn btn-bg">Back to Devs</a>
         </div>
       </div>
-      <div class="logo-wrapper">
+      <div class="hero-media">
         <span>Original Rat Haven Studios Logo (By Yours Truly)
           <img src="../../resources/kob-images/Rat Haven Studio Logo Concept Art3.png" alt="Original Rat Haven Logo"
             class="game-hero-img" data-lightbox />
@@ -86,7 +81,7 @@
         </p>
 
         <h3>Hop and Scotch</h3>
-        <div class="logo-wrapper">
+        <div class="media-row">
           <img src="../../resources/kob-images/Hop and Scotch Sprites.gif">
           <div>
             <p>
@@ -99,7 +94,7 @@
         </div>
 
         <h3>Starshot</h3>
-        <div class="logo-wrapper">
+        <div class="media-row">
           <div>
             <p>
               The game I've definitley spent the most time on, and the game I still have every desire to finish.
@@ -141,7 +136,7 @@
         <p>
           Ok, it's 1:20 am, I have work in 5 hours, I'm gonna go to bed, probably revise this later. Goodnight!
         </p>
-        <div class="logo-wrapper">
+        <div class="media-row">
           <img src="../../resources/kob-images/Knight Sitting.gif">
         </div>
 
@@ -166,21 +161,18 @@
 
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 

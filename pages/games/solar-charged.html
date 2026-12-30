@@ -21,32 +21,29 @@
 <body>
 
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
   <!-- HERO -->
-  <section class="section">
+  <section class="page-hero game-hero">
     <div class="container hero">
+      <h1>Solar Charged</h1>
       <div>
-        <h1>Solar Charged</h1>
-        <span class="card-subtitle">Game Jam • Tower Defense • July 20, 2025</span>
-        <br>
+        <span class="page-meta">Game Jam • Tower Defense • July 20, 2025</span>
         <p>
           A resource management tower defense where Power is both your health and your currency.
         </p>
@@ -57,15 +54,14 @@
           Made for <a href="https://itch.io/jam/kenney-jam-2025" target="_blank">Kenney Game Jam 2025</a> under the
           theme "Power".
         </p>
-        <br>
-        <div class="btn-grid grid-gap-small">
+        <div class="btn-grid">
           <a href="https://hutnerr.itch.io/solarcharged" class="btn icon-btn itch-btn" target="_blank"><img
               src="../../resources/icons/itch-icon.svg">itch</a>
           <a href="../devlogs/2025-07-20_solar-charged.html" class="btn btn-bg">Devlog</a>
           <a href="../nav/games.html" class="btn btn-bg">Back to Games</a>
         </div>
       </div>
-      <div class="logo-wrapper">
+      <div class="hero-media">
         <img src="../../resources/games/solar-charged/solarcharged-jam.gif" alt="Solar Charged gameplay"
           class="game-hero-img" data-lightbox />
       </div>
@@ -74,7 +70,7 @@
 
   <!-- PLAY -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Play</h2>
       <div class="game-embed">
         <div class="game-embed-placeholder" data-src="https://itch.io/embed-upload/14352782?color=282828"
@@ -88,7 +84,7 @@
 
   <!-- SCREENSHOTS -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Screenshots</h2>
       <div class="screenshot-gallery">
         <img src="../../resources/games/solar-charged/solarcharged-jam.gif" alt="Solar Charged gameplay"
@@ -103,23 +99,23 @@
 
   <!-- HOW TO PLAY -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>How to Play</h2>
       <div class="how-to-play-grid">
         <div>
           <h3>Controls</h3>
-          <ul>
-            <li>Left Click - place or select a tower</li>
-            <li>Select a placed tower - open upgrade / delete menu</li>
+          <ul class="kv">
+            <li><span>Left Click</span> <span>place or select a tower</span></li>
+            <li><span>Select a placed tower</span> <span>open upgrade / delete menu</span></li>
           </ul>
           <br>
           <h3>Tower Types</h3>
-          <ul>
-            <li>Orange - simple shooter</li>
-            <li>Red - piercing laser</li>
-            <li>Green - boosts power of towers in radius</li>
-            <li>Blue - slows enemies by a percent</li>
-            <li>Grey - constant damage in radius</li>
+          <ul class="kv">
+            <li><span>Orange</span> <span>simple shooter</span></li>
+            <li><span>Red</span> <span>piercing laser</span></li>
+            <li><span>Green</span> <span>boosts power of towers in radius</span></li>
+            <li><span>Blue</span> <span>slows enemies by a percent</span></li>
+            <li><span>Grey</span> <span>constant damage in radius</span></li>
           </ul>
         </div>
         <div>
@@ -139,15 +135,15 @@
 
   <!-- RESULTS -->
   <section class="game-section">
-    <div class="container">
+    <div class="container game-row">
       <h2>Jam Results</h2>
       <div class="how-to-play-grid">
         <div>
           <h3><a href="https://itch.io/jam/kenney-jam-2025" target="_blank">Kenney Jam 2025</a></h3>
-          <ul>
-            <li>Theme - Power</li>
-            <li>Duration - 72 Hours</li>
-            <li>Submissions - 723</li>
+          <ul class="kv">
+            <li><span>Theme</span> <span>Power</span></li>
+            <li><span>Duration</span> <span>72 Hours</span></li>
+            <li><span>Submissions</span> <span>723</span></li>
           </ul>
         </div>
         <div>
@@ -165,21 +161,18 @@
 
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 

@@ -21,33 +21,30 @@
 <body>
 
   <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a href="../../index.html" class="site-logo">
-      <img src="../../resources/logo-nt.png" alt="Rat Haven Studios logo" />
-      Rat Haven Studios
+      <img src="../../resources/logo-nt.png" alt="" />
+      <span>Rat Haven Studios</span>
     </a>
-    <ul class="site-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <span class="nav-sep">|</span>
-      <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
-      <span class="nav-sep">|</span>
-      <li><a href="../../pages/nav/developers.html">Devs</a></li>
-    </ul>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a class="nav-active" href="../../pages/nav/games.html">Games</a></li>
+        <li><a href="../../pages/nav/devlogs.html">Devlogs</a></li>
+        <li><a href="../../pages/nav/workshop.html">Workshop</a></li>
+        <li><a href="../../pages/nav/developers.html">Devs</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-  <section class="section">
+  <section class="nav-page">
     <div class="container">
       <h1>Games</h1>
       <p>
         All of the games we've ever made.
         Click on a game for more info, screenshots, and links to download or play.
       </p>
-      <br>
 
       <!--
       FILTER TAGS - add these space-separated in data-tags="" on each .card
@@ -71,103 +68,111 @@
         </div>
       </div>
 
-      <div class="grid grid-3">
+      <div class="game-grid">
 
         <!-- cards-start -->
 
-        <div class="card" data-tags="game-jam roguelike">
-          <a class="card-img" href="../games/what-a-steel.html">
-            <img src="../../resources/games/what-a-steel/cover.png" alt="What a STEEL!" />
+        <article class="card game-card" data-tags="game-jam roguelike">
+          <a class="card-img" href="../games/what-a-steel.html" tabindex="-1" aria-hidden="true">
+            <img src="../../resources/games/what-a-steel/cover.png" alt="What a STEEL!" loading="lazy" />
           </a>
-          <h3><a href="../games/what-a-steel.html">What a STEEL!</a></h3>
-          <span class="card-subtitle">Game Jam • Roguelike • Aug 30, 2026</span>
-          <p>A roguelike about fighting robots and buying upgrades from shopkeepers you can't trust. Entry for <a href="https://itch.io/jam/brackeys-16" target="_blank">Brackeys Game Jam 2026.2</a>.</p>
-          <div class="btn-grid">
-            <a href="../games/what-a-steel.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/what-a-steel" class="btn icon-btn itch-btn" target="_blank"><img
-                src="../../resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="../games/what-a-steel.html">What a STEEL!</a></h3>
+            <p>A roguelike about fighting robots and buying upgrades from shopkeepers you can't trust. Entry for <a href="https://itch.io/jam/brackeys-16" target="_blank">Brackeys Game Jam 2026.2</a>.</p>
+            <span class="card-kind">Game Jam • Roguelike • Aug 30, 2026</span>
+            <div class="btn-grid">
+              <a href="../games/what-a-steel.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/what-a-steel" class="btn itch-btn" target="_blank"><img
+                  src="../../resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" data-tags="game-jam puzzle">
-          <a class="card-img" href="../games/delta-t.html">
-            <img src="../../resources/games/delta-t/cover.png" alt="Delta T" />
+        <article class="card game-card" data-tags="game-jam puzzle">
+          <a class="card-img" href="../games/delta-t.html" tabindex="-1" aria-hidden="true">
+            <img src="../../resources/games/delta-t/cover.png" alt="Delta T" loading="lazy" />
           </a>
-          <h3><a href="../games/delta-t.html">Delta T</a></h3>
-          <span class="card-subtitle">Game Jam • Story Puzzle • July 26, 2026</span>
-          <p>Aliens are invading the world and you have 2 minutes to stop them. Entry for <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a>.</p>
-          <div class="btn-grid">
-            <a href="../games/delta-t.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/delta-t" class="btn icon-btn itch-btn" target="_blank"><img
-                src="../../resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="../games/delta-t.html">Delta T</a></h3>
+            <p>Aliens are invading the world and you have 2 minutes to stop them. Entry for <a href="https://itch.io/jam/gmtk-jam-2026" target="_blank">GMTK 2026</a>.</p>
+            <span class="card-kind">Game Jam • Story Puzzle • July 26, 2026</span>
+            <div class="btn-grid">
+              <a href="../games/delta-t.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/delta-t" class="btn itch-btn" target="_blank"><img
+                  src="../../resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" data-tags="game-jam mystery puzzle">
-          <a class="card-img" href="../games/massaquerade.html">
-            <img src="../../resources/games/massaquerade/cover.png" alt="Massaquerade" />
+        <article class="card game-card" data-tags="game-jam mystery puzzle">
+          <a class="card-img" href="../games/massaquerade.html" tabindex="-1" aria-hidden="true">
+            <img src="../../resources/games/massaquerade/cover.png" alt="Massaquerade" loading="lazy" />
           </a>
-          <h3><a href="../games/massaquerade.html">Massaquerade</a></h3>
-          <span class="card-subtitle">Game Jam • Mystery • Dec 29, 2025</span>
-          <p>Murder mystery but you're the murderer. Entry for <a href="https://itch.io/jam/wmj2025" target="_blank">Winter Melon Jam 2025</a>.</p>
-          <div class="btn-grid">
-            <a href="../games/massaquerade.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/massaquerade" class="btn icon-btn itch-btn" target="_blank"><img
-                src="../../resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="../games/massaquerade.html">Massaquerade</a></h3>
+            <p>Murder mystery but you're the murderer. Entry for <a href="https://itch.io/jam/wmj2025" target="_blank">Winter Melon Jam 2025</a>.</p>
+            <span class="card-kind">Game Jam • Mystery • Dec 29, 2025</span>
+            <div class="btn-grid">
+              <a href="../games/massaquerade.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/massaquerade" class="btn itch-btn" target="_blank"><img
+                  src="../../resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" data-tags="game-jam puzzle">
-          <a class="card-img" href="../games/forgotten-paths-jam.html">
-            <img src="../../resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths" />
+        <article class="card game-card" data-tags="game-jam puzzle">
+          <a class="card-img" href="../games/forgotten-paths-jam.html" tabindex="-1" aria-hidden="true">
+            <img src="../../resources/games/forgotten-paths/fp-jam.gif" alt="Forgotten Paths" loading="lazy" />
           </a>
-          <h3><a href="../games/forgotten-paths-jam.html">Forgotten Paths (Jam)</a></h3>
-          <span class="card-subtitle">Game Jam • Puzzle • Aug 5, 2025</span>
-          <p>Looping movement puzzle game. Entry for the <a href="https://itch.io/jam/gmtk-2025" target="_blank">GMTK Game Jam 2025</a>.</p>
-          <div class="btn-grid">
-            <a href="../games/forgotten-paths-jam.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/forgotten-paths" class="btn icon-btn itch-btn" target="_blank"><img
-                src="../../resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="../games/forgotten-paths-jam.html">Forgotten Paths (Jam)</a></h3>
+            <p>Looping movement puzzle game. Entry for the <a href="https://itch.io/jam/gmtk-2025" target="_blank">GMTK Game Jam 2025</a>.</p>
+            <span class="card-kind">Game Jam • Puzzle • Aug 5, 2025</span>
+            <div class="btn-grid">
+              <a href="../games/forgotten-paths-jam.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/forgotten-paths" class="btn itch-btn" target="_blank"><img
+                  src="../../resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" data-tags="game-jam tower-defense">
-          <a class="card-img" href="../games/solar-charged.html">
-            <img src="../../resources/games/solar-charged/solarcharged-jam.gif" alt="Solar Charged" />
+        <article class="card game-card" data-tags="game-jam tower-defense">
+          <a class="card-img" href="../games/solar-charged.html" tabindex="-1" aria-hidden="true">
+            <img src="../../resources/games/solar-charged/solarcharged-jam.gif" alt="Solar Charged" loading="lazy" />
           </a>
-          <h3><a href="../games/solar-charged.html">Solar Charged</a></h3>
-          <span class="card-subtitle">Game Jam • Tower Defense • July 20, 2025</span>
-          <p>A resource management tower defense. Entry for the <a href="https://itch.io/jam/kenney-jam-2025" target="_blank">Kenney Game Jam 2025</a>.</p>
-          <div class="btn-grid">
-            <a href="../games/solar-charged.html" class="btn">View</a>
-            <a href="https://hutnerr.itch.io/solarcharged" class="btn icon-btn itch-btn" target="_blank"><img
-                src="../../resources/icons/itch-icon.svg">itch</a>
+          <div class="card-body">
+            <h3><a href="../games/solar-charged.html">Solar Charged</a></h3>
+            <p>A resource management tower defense. Entry for the <a href="https://itch.io/jam/kenney-jam-2025" target="_blank">Kenney Game Jam 2025</a>.</p>
+            <span class="card-kind">Game Jam • Tower Defense • July 20, 2025</span>
+            <div class="btn-grid">
+              <a href="../games/solar-charged.html" class="btn">View</a>
+              <a href="https://hutnerr.itch.io/solarcharged" class="btn itch-btn" target="_blank"><img
+                  src="../../resources/icons/itch-icon.svg" alt="">itch</a>
+            </div>
           </div>
-        </div>
+        </article>
 
 <!-- cards-end -->
 
       </div>
+      <p class="filter-empty" hidden>Nothing charted here yet.</p>
     </div>
   </section>
 
   <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
+    <img class="footer-logo" src="../../resources/logo.png" alt="Rat Haven Studios logo" loading="lazy" />
     <div class="footer-links">
       <a href="../../pages/nav/games.html">Games</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/devlogs.html">Devlogs</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/workshop.html">Workshop</a>
-      <span class="nav-sep">|</span>
       <a href="../../pages/nav/developers.html">Devs</a>
     </div>
     <div class="footer-links">
       <a href="https://github.com/Rat-Haven-Studios" target="_blank">GitHub</a>
-      <span class="nav-sep">|</span>
       <a href="https://discord.gg/Ve892YZT7d" target="_blank">Discord</a>
     </div>
+    <p class="footer-copy">&copy; 2026 Rat Haven Studios</p>
   </div>
 </footer>
 
