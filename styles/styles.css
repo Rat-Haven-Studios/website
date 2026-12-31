@@ -1,5 +1,5 @@
 /* To swap a font: change the family name here AND in the matching --font-* variable below */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap'); /* --font-title */
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&display=swap'); /* --font-title */
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap'); /* --font-body */
 
 /* -------------------- */
@@ -17,8 +17,22 @@
 
   --bg-pattern: color-mix(in srgb, var(--accent) 6%, var(--bg));
 
-  --font-title: 'Press Start 2P', monospace;
+  --font-title: 'Jersey 10', monospace;
   --font-body: 'Geist Mono', monospace;
+
+  /* pixel-cut corners: two 4px steps, and a single step for small controls */
+  --notch: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+  --notch-small: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
 }
 
 * {
@@ -43,7 +57,7 @@ body {
   isolation: isolate;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   display: flex;
   flex-direction: column;
@@ -106,11 +120,13 @@ body::before {
 /* -------------------- */
 h1, h2, h3 {
   font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1;
 }
 
-h1 { font-size: 1.6rem; color: var(--accent); }
-h2 { font-size: 1.2rem; }
-h3 { font-size: 0.9rem; }
+h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.9; margin-bottom: 12px; color: var(--accent); }
+h2 { font-size: 2.75rem; }
+h3 { font-size: 1.85rem; }
 
 p { color: var(--text-muted); }
 
@@ -160,11 +176,13 @@ p + blockquote { margin-top: 1em; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-block: 12px;
 }
 
 .site-logo {
   font-family: var(--font-title);
-  font-size: 0.8rem;
+  font-size: 1.875rem;
+  line-height: 1;
   color: var(--accent);
   text-decoration: none;
   display: flex;
@@ -174,8 +192,8 @@ p + blockquote { margin-top: 1em; }
 }
 
 .site-logo img {
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
@@ -188,7 +206,8 @@ p + blockquote { margin-top: 1em; }
 
 .site-nav a {
   font-family: var(--font-title);
-  font-size: 0.65rem;
+  font-size: 1.5rem;
+  line-height: 1;
   text-decoration: none;
   transition: color 0.15s ease;
 }
@@ -199,7 +218,7 @@ p + blockquote { margin-top: 1em; }
 
 .nav-sep {
   color: var(--text-muted);
-  font-size: 0.6rem;
+  font-size: 0.8rem;
 }
 
 /* -------------------- */
@@ -209,15 +228,15 @@ p + blockquote { margin-top: 1em; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
+  gap: 40px;
 }
 
 .hero h1 {
-  font-size: 2.2rem;
+  font-size: clamp(3.25rem, 7vw, 5.25rem);
   margin-bottom: 16px;
 }
 
 .hero p {
-  font-size: 1.05rem;
   max-width: 480px;
   line-height: 1.6;
 }
@@ -239,22 +258,35 @@ p + blockquote { margin-top: 1em; }
 /* -------------------- */
 /* CARDS */
 /* -------------------- */
+/* clip-path cuts a real border off at the corners, so the frame is the card's
+   own background showing around a fill that is inset by 2px */
 .card {
-  background: var(--surface);
-  border: 2px solid var(--border);
+  position: relative;
+  isolation: isolate;
+  padding: 2px;
+  background: var(--border);
+  clip-path: var(--notch);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--surface);
+  clip-path: var(--notch);
 }
 
 .card:hover {
-  border-color: var(--accent);
+  background: var(--accent);
   transform: translateY(-3px);
 }
 
 .card h3 {
-  padding: 10px 16px 2px;
-  font-size: 0.8rem;
+  padding: 14px 16px 4px;
 }
 
 .card h3 a {
@@ -268,17 +300,26 @@ p + blockquote { margin-top: 1em; }
 
 .card-subtitle {
   display: block;
-  padding: 0 16px 10px;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  padding-bottom: 6px;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--text-muted);
 }
+
+.card .card-subtitle {
+  padding: 0 16px 10px;
+}
+
 .card-avatar-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 16px 2px;
+  gap: 16px;
+  padding: 16px 16px 12px;
+}
+
+.card-avatar-header h3,
+.card-avatar-header .card-subtitle {
+  padding: 0;
 }
 
 .card-avatar-text {
@@ -286,16 +327,12 @@ p + blockquote { margin-top: 1em; }
   flex-direction: column;
 }
 
-.card-avatar {  
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+.card-avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
-  border: 2px solid var(--border);
-  transition: border-color 0.15s ease;
-}
-.card:hover .card-avatar{
-  border-color: var(--accent);
+  clip-path: var(--notch);
 }
 
 .card p {
@@ -303,15 +340,16 @@ p + blockquote { margin-top: 1em; }
 }
 
 .card > .btn {
-  display: block;
   margin: auto 16px 16px;
   text-align: center;
 }
 
 .card-img {
   display: block;
+  position: relative;
   height: 180px;
   overflow: hidden;
+  clip-path: var(--notch);
 }
 
 .card-img img {
@@ -329,55 +367,52 @@ p + blockquote { margin-top: 1em; }
 /* BUTTONS */
 /* -------------------- */
 .btn {
-  display: inline-block;
-  padding: 10px 16px;
-  border: 2px solid var(--accent);
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px 11px;
+  background: var(--accent);
+  color: var(--bg);
+  clip-path: var(--notch);
   text-decoration: none;
   font-family: var(--font-title);
-  font-size: 0.55rem;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-bg {
-  background: var(--bg);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .icon-btn img {
-  width: 16px;
-  height: 16px;
-  vertical-align: middle;
-  margin-right: 6px;
+  width: 18px;
+  height: 18px;
 }
 
 .itch-btn {
-  background-color: #fa5c5c;
-  border-color: #fa5c5c;
-  color: white;
+  background: #fa5c5c;
+  color: var(--bg);
+}
+
+.itch-btn img {
+  filter: brightness(0);
 }
 
 .steam-btn {
-  background-color: #1b2838;
-  border-color: #4c6b8a;
-  color: #c7d5e0;
+  background: #2a475e;
+  color: white;
 }
 
 .btn:hover {
-  background: var(--accent);
+  background: var(--text);
   color: var(--bg);
   transform: translateY(-2px);
 }
 
-.itch-btn:hover {
-  background-color: #e04848;
-  border-color: #e04848;
-  color: white;
-}
-
-.steam-btn:hover {
-  background-color: #2a475e;
-  border-color: #4c6b8a;
-  color: white;
+/* clip-path would hide an outline drawn outside the button */
+.btn:focus-visible,
+.filter-btn:focus-visible,
+.code-copy-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
 }
 
 .btn-grid {
@@ -402,8 +437,8 @@ p + blockquote { margin-top: 1em; }
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 12px 28px;
+  margin: 24px 0;
 }
 
 .filter-group {
@@ -415,30 +450,112 @@ p + blockquote { margin-top: 1em; }
 
 .filter-label {
   font-family: var(--font-title);
-  font-size: 0.55rem;
+  font-size: 1.25rem;
+  line-height: 1;
   color: var(--text-muted);
 }
 
 .filter-btn {
-  background: var(--surface);
-  border: 2px solid var(--border);
+  position: relative;
+  isolation: isolate;
+  padding: 6px 11px 8px;
+  border: 0;
+  background: var(--border);
   color: var(--text-muted);
+  clip-path: var(--notch-small);
   font-family: var(--font-title);
-  font-size: 0.5rem;
-  padding: 6px 10px;
+  font-size: 1.2rem;
+  line-height: 1;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--surface);
+  clip-path: var(--notch-small);
 }
 
 .filter-btn:hover {
-  border-color: var(--accent);
+  background: var(--accent);
   color: var(--accent);
 }
 
 .filter-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--surface-2);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.filter-btn.active::before {
+  background: var(--accent);
+}
+
+/* -------------------- */
+/* CARD VIEW / LIST VIEW */
+/* -------------------- */
+.view-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* scripts/view-switch.js adds .list-view to the card grid */
+.grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.list-view .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 8px;
+}
+
+.list-view .card:has(.card-img) {
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+}
+
+.list-view .card:hover {
+  transform: none;
+}
+
+.list-view .card > * {
+  grid-column: -3;
+}
+
+.list-view .card > .card-img {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  height: 100%;
+  min-height: 140px;
+}
+
+/* out of flow, so a tall cover can't stretch its row */
+.list-view .card-img img {
+  position: absolute;
+  inset: 0;
+}
+
+.list-view .card > .btn,
+.list-view .card > .btn-grid {
+  grid-column: -2;
+  grid-row: 1 / -1;
+  align-self: center;
+  margin: 0 16px;
+  padding-block: 0;
+}
+
+.list-view .card > .btn {
+  padding-block: 9px 11px;
+}
+
+.list-view .card > .btn-grid {
+  padding: 0;
 }
 
 /* -------------------- */
@@ -467,7 +584,8 @@ p + blockquote { margin-top: 1em; }
 
 .footer-links a {
   font-family: var(--font-title);
-  font-size: 0.65rem; /* bigger */
+  font-size: 1.4rem;
+  line-height: 1;
   text-decoration: none;
 }
 
@@ -485,15 +603,46 @@ p + blockquote { margin-top: 1em; }
     text-align: center;
   }
 
+  .site-logo {
+    font-size: 1.6rem;
+  }
+
+  .site-logo img {
+    width: 36px;
+    height: 36px;
+  }
+
   .site-nav {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
   }
 
+  .site-nav a {
+    font-size: 1.25rem;
+  }
+
   /* Grids */
   .grid-2, .grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  /* List view: titles and a thumbnail only, so it stays compact */
+  .view-switch {
+    margin-left: 0;
+  }
+
+  .list-view .card:has(.card-img) {
+    grid-template-columns: 110px minmax(0, 1fr) 0;
+  }
+
+  .list-view .card > .card-img {
+    min-height: 100px;
+  }
+
+  .list-view .card p,
+  .list-view .btn-grid {
+    display: none;
   }
 
   /* Hero */
@@ -503,10 +652,6 @@ p + blockquote { margin-top: 1em; }
     gap: 16px;
   }
 
-  .hero h1 {
-    font-size: 1.4rem;
-  }
-
   .hero .logo {
     order: -1;
     max-width: 160px;
@@ -514,7 +659,7 @@ p + blockquote { margin-top: 1em; }
   }
 
   .hero p {
-    margin: 0 auto;
+    margin-inline: auto;
   }
 
   .hero .btn-grid {
@@ -528,15 +673,6 @@ p + blockquote { margin-top: 1em; }
 
   .logo:hover {
     transform: scale(1.05);
-  }
-
-  /* Game page */
-  .screenshot-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .how-to-play-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -590,6 +726,16 @@ a:hover {
   border: 2px solid var(--border);
 }
 
+.lightbox-step {
+  position: absolute;
+  top: 50%;
+  border: 0;
+  cursor: pointer;
+}
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
 /* -------------------- */
 /* POST IMAGES */
 /* -------------------- */
@@ -597,12 +743,21 @@ a:hover {
   display: block;
   margin: 0 auto;
   max-width: 100%;
-  border: 2px solid var(--border);
-  cursor: pointer;
+  cursor: zoom-in;
 }
 
-.post-img:hover {
-  border-color: var(--accent);
+.post-img,
+.game-hero-img,
+.screenshot-gallery img {
+  clip-path: var(--notch);
+}
+
+[data-lightbox] {
+  transition: filter 0.15s ease;
+}
+
+[data-lightbox]:hover {
+  filter: brightness(1.12);
 }
 
 /* -------------------- */
@@ -610,50 +765,62 @@ a:hover {
 /* -------------------- */
 .game-hero-img {
   width: 100%;
-  border: 2px solid var(--border);
   display: block;
-  cursor: pointer;
+  cursor: zoom-in;
 }
 
-.game-hero-img:hover {
-  border-color: var(--accent);
-}
 .game-section {
-  padding: 32px 0;
+  padding: 12px 0;
 }
 
-.game-section h2 {
-  margin-bottom: 20px;
+.game-section:last-of-type {
+  padding-bottom: 48px;
 }
 
-.game-embed {
-  display: flex;
-  justify-content: center;
+/* section name on the left, content beside it, rule across the top */
+.game-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 28px 32px;
 }
 
-.game-embed iframe {
-  border: 2px solid var(--border);
-  max-width: 100%;
+.game-row::before {
+  content: '';
+  grid-column: 1 / -1;
+  height: 2px;
+  background: var(--border);
+}
+
+.game-row > h2 {
+  font-size: 2.25rem;
+}
+
+/* scripts/game-embed.js sets the aspect ratio from data-width/data-height, so
+   the running game takes up exactly the space the cover did */
+.game-embed-placeholder,
+.itch-embed {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  aspect-ratio: 640 / 380;
+}
+
+.itch-embed {
+  height: auto;
+  border: 0;
 }
 
 .game-embed-placeholder {
   position: relative;
+  clip-path: var(--notch);
   cursor: pointer;
-  border: 2px solid var(--border);
-  overflow: hidden;
-  width: 640px;
-  max-width: 100%;
 }
 
 .game-embed-placeholder img {
   width: 100%;
-  height: 380px;
+  height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.game-embed-placeholder:hover {
-  border-color: var(--accent);
 }
 
 .play-overlay {
@@ -662,22 +829,34 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.5);
   transition: background 0.2s;
 }
 
-.game-embed-placeholder:hover .play-overlay {
-  background: rgba(0, 0, 0, 0.35);
+.game-embed-placeholder:hover .play-overlay,
+.game-embed-placeholder:focus-visible .play-overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.game-embed-placeholder:focus-visible {
+  outline: none;
 }
 
 .play-btn {
+  padding: 13px 30px 17px;
+  background: var(--accent);
+  color: var(--bg);
+  clip-path: var(--notch);
   font-family: var(--font-title);
-  font-size: 0.8rem;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-  background: var(--bg);
-  padding: 16px 32px;
+  font-size: 2rem;
+  line-height: 1;
   pointer-events: none;
+  transition: background 0.15s ease;
+}
+
+.game-embed-placeholder:hover .play-btn,
+.game-embed-placeholder:focus-visible .play-btn {
+  background: var(--text);
 }
 
 .screenshot-gallery {
@@ -690,19 +869,29 @@ a:hover {
   width: 100%;
   height: 200px;
   object-fit: cover;
-  border: 2px solid var(--border);
   display: block;
-  cursor: pointer;
+  cursor: zoom-in;
 }
 
-.screenshot-gallery img:hover {
-  border-color: var(--accent);
+/* game pages show fewer, larger shots than the dev page galleries */
+.game-row .screenshot-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.game-row .screenshot-gallery img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* exactly three shots: lead with a big one */
+.game-row .screenshot-gallery img:first-child:nth-last-child(3) {
+  grid-column: 1 / -1;
 }
 
 .how-to-play-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
 }
 
 .how-to-play-grid h3 {
@@ -720,15 +909,63 @@ a:hover {
   padding: 4px 0;
 }
 
-.how-to-play-grid ul li::before {
+.how-to-play-grid ul:not(.kv) li::before {
   content: '> ';
   color: var(--accent);
 }
 
-.how-to-play-grid p {
-  color: var(--text-muted);
+.credits {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
+.credits .card-subtitle {
+  margin-top: 4px;
+  padding: 0;
+  font-family: var(--font-body);
+}
+
+/* label on the left, value on the right */
+.how-to-play-grid .kv li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--border);
+}
+
+.kv span:first-child {
+  font-weight: 600;
+}
+
+.kv span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .game-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .screenshot-gallery,
+  .game-row .screenshot-gallery,
+  .how-to-play-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .play-btn {
+    padding: 10px 22px 13px;
+    font-size: 1.6rem;
+  }
+}
 
 /* -------------------- */
 /* CODE BLOCKS */
@@ -750,19 +987,21 @@ pre {
   top: 8px;
   right: 8px;
   font-family: var(--font-title);
-  font-size: 0.5rem;
-  padding: 6px 10px;
-  border: 2px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 5px 10px 7px;
+  border: 0;
+  background: var(--border);
+  color: var(--text);
+  clip-path: var(--notch-small);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .code-copy-btn:hover,
 .code-copy-btn.copied {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 pre code {
@@ -798,7 +1037,7 @@ code {
 
 /* Post section headings */
 .post-content h2 {
-  margin-top: 2.2em;
+  margin-top: 1.2em;
   margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--border);
@@ -810,7 +1049,7 @@ code {
 }
 
 .post-content h3 {
-  margin-top: 1.6em;
+  margin-top: 1.1em;
   margin-bottom: 10px;
   color: var(--accent);
 }
@@ -842,9 +1081,9 @@ code {
   background: var(--surface-2);
   color: var(--accent);
   font-family: var(--font-title);
-  font-size: 0.55rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -861,7 +1100,7 @@ code {
 /* -------------------- */
 .post-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr) 220px;
   align-items: start;
   gap: 40px;
 }
@@ -872,36 +1111,42 @@ code {
 
 .toc-nav {
   position: sticky;
-  top: 100px;
+  top: 32px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.3;
 }
 
 .toc-label {
   display: block;
-  font-family: var(--font-title);
-  font-size: 0.55rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
   margin-bottom: 12px;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
 .toc-nav ul {
   list-style: none;
 }
 
-.toc-nav > ul {
-  border-left: 2px solid var(--border);
-}
-
 .toc-nav a {
+  position: relative;
   display: block;
-  padding: 5px 0 5px 14px;
-  border-left: 2px solid transparent;
-  margin-left: -2px;
+  padding: 6px 0 6px 28px;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  line-height: 1.3;
-  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* dashed trail down the side, with a square marker on the current heading */
+.toc-nav a::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(var(--border) 0 6px, transparent 6px 12px);
 }
 
 .toc-nav a:hover {
@@ -910,21 +1155,21 @@ code {
 
 .toc-nav a.active {
   color: var(--accent);
-  border-left-color: var(--accent);
+  font-weight: 600;
 }
 
-.toc-nav .toc-top-link {
-  font-family: var(--font-title);
-  font-size: 0.6rem;
-  color: var(--text);
-  padding-bottom: 12px;
-  margin-bottom: 8px;
-  border-bottom: 2px solid var(--border);
+.toc-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
 }
 
 .toc-nav ul ul a {
-  padding-left: 28px;
-  font-size: 0.8rem;
+  padding-left: 44px;
 }
 
 @media (max-width: 900px) {

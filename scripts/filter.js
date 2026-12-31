@@ -1,4 +1,4 @@
-document.querySelectorAll('.filter-btn').forEach(btn => {
+document.querySelectorAll('.filter-group .filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     btn.closest('.filter-group').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');

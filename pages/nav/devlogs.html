@@ -67,11 +67,23 @@
           <button class="filter-btn" data-filter="blog-post">Blog Post</button>
           <button class="filter-btn" data-filter="announcement">Announcement</button>
         </div>
+        <div class="view-switch" role="group" aria-label="View">
+          <span class="filter-label">View</span>
+          <button class="filter-btn active" type="button" data-view="cards">Cards</button>
+          <button class="filter-btn" type="button" data-view="list">List</button>
+        </div>
       </div>
 
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-view-grid>
 
         <!-- cards-start -->
+
+        <div class="card" data-tags="game-jam">
+          <h3><a href="../devlogs/2026-12-30_spase.html">Godot Wild Jam #100 - S.P.A.S.E.</a></h3>
+          <span class="card-subtitle">Game Jam • Dec 30, 2026</span>
+          <p>Our experience at <a href="https://itch.io/jam/godot-wild-jam-100" target="_blank">Godot Wild Jam #100</a> and making <a href="../games/spase.html" target="_blank">S.P.A.S.E.</a> Work in progress.</p>
+          <a href="../devlogs/2026-12-30_spase.html" class="btn">Read</a>
+        </div>
 
         <div class="card" data-tags="game-jam">
           <h3><a href="../devlogs/2026-08-30_what-a-steel.html">Brackeys 2026.2 - What a STEEL!</a></h3>
@@ -156,6 +168,7 @@
 </footer>
 
   <script src="../../scripts/filter.js"></script>
+  <script src="../../scripts/view-switch.js"></script>
 </body>
 
 </html>

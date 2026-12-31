@@ -64,7 +64,8 @@ components/
 styles/styles.css
 scripts/
   filter.js                   nav-page tag filtering
-  lightbox.js                 click-to-enlarge for [data-lightbox] images
+  view-switch.js              card view / list view switch on the nav pages (remembered in localStorage)
+  lightbox.js                 click-to-enlarge for [data-lightbox] images, prev/next inside a .screenshot-gallery
   game-embed.js                lazy-loads itch.io iframes
   gdscript-highlight.js       syntax highlighting for GDScript code blocks
   toc.js                      "On This Page" sidebar nav (needs 2+ h2/h3 in .post-content)
@@ -90,6 +91,8 @@ Pages source must be **GitHub Actions**, not a branch: Repo Settings â†’ Pages â
 
 ## Design System
 
-CSS custom properties in `:root` (`styles/styles.css`): dark warm background (`--bg`, `--surface`, `--surface-2`), sky-blue accent (`--accent`). Fonts: `Press Start 2P` (headings/nav/buttons) and `Geist Mono` (body), both from Google Fonts. Keep new UI consistent with the current `:root` values. There is a single site-wide theme, no theme picker or per-user theme switching.
+CSS custom properties in `:root` (`styles/styles.css`): dark warm background (`--bg`, `--surface`, `--surface-2`), sky-blue accent (`--accent`). Fonts: `Jersey 10` (headings/nav/buttons) and `Geist Mono` (body), both from Google Fonts. Keep new UI consistent with the current `:root` values. There is a single site-wide theme, no theme picker or per-user theme switching.
 
-Key layout classes: `.container`, `.section`, `.grid`, `.grid-2`, `.grid-3`, `.card`, `.btn`, `.btn-grid`, `.icon-btn.itch-btn`.
+Pixel-cut corners come from the `--notch` and `--notch-small` clip-paths. `clip-path` cuts off real borders, so framed elements (`.card`, `.filter-btn`) use their background as the frame and a `::before` inset by 2px as the fill.
+
+Key layout classes: `.container`, `.section`, `.grid`, `.grid-2`, `.grid-3`, `.card`, `.btn`, `.btn-grid`, `.icon-btn.itch-btn`, `.game-row` (game page section with its heading on the left), `.kv` (label/value list rows).

@@ -69,9 +69,14 @@
           <button class="filter-btn" data-filter="design">Design</button>
           <button class="filter-btn" data-filter="code">Code</button>
         </div>
+        <div class="view-switch" role="group" aria-label="View">
+          <span class="filter-label">View</span>
+          <button class="filter-btn active" type="button" data-view="cards">Cards</button>
+          <button class="filter-btn" type="button" data-view="list">List</button>
+        </div>
       </div>
 
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-view-grid>
 
         <!-- cards-start -->
 
@@ -123,6 +128,7 @@
 </footer>
 
   <script src="../../scripts/filter.js"></script>
+  <script src="../../scripts/view-switch.js"></script>
 </body>
 
 </html>

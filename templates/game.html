@@ -56,7 +56,7 @@
 
 <!-- PLAY -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Play</h2>
     <div class="game-embed">
       <div class="game-embed-placeholder"
@@ -71,7 +71,7 @@
 
 <!-- SCREENSHOTS -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Screenshots</h2>
     <div class="screenshot-gallery">
       <img src="[screenshot 1]" alt="[Game Title]" data-lightbox/>
@@ -83,14 +83,14 @@
 
 <!-- HOW TO PLAY -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>How to Play</h2>
     <div class="how-to-play-grid">
       <div>
         <h3>Controls</h3>
-        <ul>
-          <li>[Key/Button] - [action]</li>
-          <li>[Key/Button] - [action]</li>
+        <ul class="kv">
+          <li><span>[Key/Button]</span> <span>[action]</span></li>
+          <li><span>[Key/Button]</span> <span>[action]</span></li>
         </ul>
       </div>
       <div>
@@ -105,25 +105,36 @@
 
 <!-- RESULTS (delete this whole section if the game wasn't a jam entry) -->
 <section class="game-section">
-  <div class="container">
+  <div class="container game-row">
     <h2>Jam Results</h2>
     <div class="how-to-play-grid">
       <div>
         <h3><a href="[jam URL]" target="_blank">[Jam Name]</a></h3>
-        <ul>
-          <li>Theme - [theme]</li>
-          <li>Duration - [duration]</li>
-          <li>Submissions - [count]</li>
+        <ul class="kv">
+          <li><span>Theme</span> <span>[theme]</span></li>
+          <li><span>Duration</span> <span>[duration]</span></li>
+          <li><span>Submissions</span> <span>[count]</span></li>
         </ul>
       </div>
       <div>
         <h3>Rankings</h3>
-        <ul>
-          <li>Overall - [rank]</li>
-          <li>[Category] - [rank]</li>
+        <ul class="kv">
+          <li><span>Overall</span> <span>[rank]</span></li>
+          <li><span>[Category]</span> <span>[rank]</span></li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section class="game-section">
+  <div class="container game-row">
+    <h2>Credits</h2>
+    <ul class="credits">
+      <li><a href="../developers/[name].html">[Name with a dev page]</a> <span class="card-subtitle">[Role] • [Role]</span></li>
+      <li>[Name without one] <span class="card-subtitle">[Role] • [Role]</span></li>
+    </ul>
   </div>
 </section>
 

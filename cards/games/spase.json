@@ -1,0 +1,13 @@
+{
+  "variant": "game",
+  "title": "S.P.A.S.E.",
+  "page": "pages/games/spase.html",
+  "cover": "resources/games/spase/spase.gif",
+  "cover_alt": "S.P.A.S.E.",
+  "tags": "game-jam tower-defense",
+  "subtitle": "Game Jam • Tower Defense • Dec 20, 2026",
+  "date": "2026-12-20",
+  "description_html": "Send satellites into orbit to defend the Earth from aliens and asteroids. Entry for <a href=\"https://itch.io/jam/godot-wild-jam-100\" target=\"_blank\">Godot Wild Jam #100</a>.",
+  "itch_url": "https://hutnerr.itch.io/spase",
+  "featured_order": 2
+}
